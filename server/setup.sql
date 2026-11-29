@@ -16,7 +16,7 @@ create or replace function kv_rev(s text, key text) returns bigint
 
 create or replace function kv_get(s text, key text) returns table(v jsonb, rev bigint)
  language sql security definer set search_path=public as
- $$ select v, rev from kv where space=s and k=key $$;
+ $$ select kv.v, kv.rev from kv where space=s and k=key $$;
 
 create or replace function kv_keys(s text) returns setof text
  language sql security definer set search_path=public as
@@ -31,7 +31,7 @@ create or replace function kv_put(s text, key text, val jsonb, base bigint, newr
  language plpgsql security definer set search_path=public as $$
 declare cur bigint;
 begin
-  select rev into cur from kv where space=s and k=key for update;
+  select kv.rev into cur from kv where space=s and k=key for update;
   if cur is null then insert into kv values(s,key,val,newrev); return newrev; end if;
   if base is not null and cur<>base then return -cur; end if;
   update kv set v=val, rev=newrev where space=s and k=key;

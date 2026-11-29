@@ -1,3 +1,3 @@
-// Optional: fill these in once so every device connects automatically.
-// The anon key is meant to be public; your data is encrypted before it leaves the browser.
-window.NEST_SYNC={url:'',key:''};
+// Shared-world connection. The publishable key is meant to be public;
+// everything stored is encrypted in the browser before it is sent.
+window.NEST_SYNC={url:'https://lphpelpmnrauijrnpjvz.supabase.co',key:'sb_publishable_QKRKzulQKl4p5hHpdboTiQ_4lghrTeq'};
