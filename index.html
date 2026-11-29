@@ -111,7 +111,7 @@ body.hasdict .mic{display:inline-flex!important}body.hasai .ai{display:inline-fl
 
 /* ===== scene ===== */
 .scene{position:relative;aspect-ratio:16/9;border:4px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 6px 0 var(--line);user-select:none;-webkit-user-select:none;background:#fff;touch-action:pan-y}
-@media(max-width:640px){.scene{aspect-ratio:5/4.4;border-radius:18px}}
+@media(max-width:640px){.scene{border-radius:16px}}
 .stage{position:absolute;inset:0}
 .stage.in-r{animation:inr .45s ease}.stage.in-l{animation:inl .45s ease}.stage.in-u{animation:inu .5s ease}.stage.in-d{animation:ind .5s ease}
 @keyframes inr{from{transform:translateX(35%);opacity:0}}@keyframes inl{from{transform:translateX(-35%);opacity:0}}@keyframes inu{from{transform:translateY(40%);opacity:0}}@keyframes ind{from{transform:translateY(-40%);opacity:0}}
@@ -155,7 +155,7 @@ body.hasdict .mic{display:inline-flex!important}body.hasai .ai{display:inline-fl
 .frame{aspect-ratio:1;border:5px solid var(--fc,#8b5a3c);outline:3px solid #3a1f3d;background:#fff6e8;display:grid;place-items:center;overflow:hidden;position:relative;box-shadow:0 4px 0 rgba(58,31,61,.25)}
 .frame.round{border-radius:50%}.frame.pola{aspect-ratio:.86;border-width:6px 6px 22px;border-color:#fff;outline-color:#3a1f3d}
 .frame img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .5s;pointer-events:none}
-.frame .fe{position:absolute;inset:0;display:grid;place-items:center;padding:4px;font-size:clamp(7px,1vw,11px);line-height:1.2;color:#8b5a3c;font-weight:800;text-align:center}
+.frame .fe{position:absolute;inset:22%;display:grid;place-items:center;padding:0;opacity:.5;font-size:clamp(7px,1vw,11px);line-height:1.2;color:#8b5a3c;font-weight:800;text-align:center}
 .frame img[src]+.fe{display:none}
 .fnav{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;opacity:0;transition:opacity .15s}
 .it:hover .fnav{opacity:1}
@@ -183,7 +183,7 @@ body.hasdict .mic{display:inline-flex!important}body.hasai .ai{display:inline-fl
 .av{pointer-events:auto;cursor:pointer}.actor.sitting{transition:left 3.4s linear,bottom .4s}
 .decor~.actors .pet,.decor .pet{pointer-events:none}
 .av{width:7%;bottom:4%}
-@media(max-width:640px){.av{width:9%}}
+
 .bubble{position:absolute;bottom:104%;left:50%;transform:translateX(-50%);background:#fff;color:#3a1f3d;border:2px solid #3a1f3d;border-radius:8px;padding:1px 7px;font-size:12px;white-space:nowrap;font-weight:800;box-shadow:0 2px 0 #3a1f3d}
 .bubble:empty{display:none}
 .pet.jump .bob{animation:jump .5s ease-out 2}
@@ -198,11 +198,13 @@ body.hasdict .mic{display:inline-flex!important}body.hasai .ai{display:inline-fl
 .pill{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border:2px solid #3a1f3d;border-radius:999px;background:rgba(255,250,246,.9);color:#3a1f3d;font-weight:800;font-size:13px;cursor:pointer;backdrop-filter:blur(4px)}
 .pill i{width:16px;display:block}
 .pill.on{background:#3a1f3d;color:#fff}
+.pill.ico{width:40px;height:40px;min-height:0;padding:0;justify-content:center}.pill.ico i{width:22px}.pill.ico.on i{filter:brightness(1.6)}
+.lvchip .lvi{width:16px;display:block}
 .lvchip{display:flex;align-items:center;gap:8px;background:rgba(255,250,246,.9);border:2px solid #3a1f3d;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;color:#3a1f3d}
 .lvchip b{font-family:'Press Start 2P';font-size:9px}
 .lvchip .bar{width:clamp(50px,12vw,140px);height:10px;border:2px solid #3a1f3d;border-radius:6px;background:#fff;overflow:hidden}
 .bar>i{display:block;height:100%;background:var(--pink);transition:width .5s}
-@media(max-width:640px){.ov.tl{top:6px;left:6px;right:6px;flex-wrap:nowrap;overflow-x:auto}.pill{min-height:32px;font-size:12px;padding:3px 10px;flex:none}.lvchip span{display:none}}
+@media(max-width:640px){.ov.tl{top:5px;left:5px;right:5px;gap:4px;flex-wrap:nowrap}.ov.bl{bottom:5px;left:5px}.ov.br{bottom:5px;right:5px;gap:4px}.pill.ico{width:30px;height:30px;border-width:2px}.pill.ico i{width:16px}.lvchip{padding:2px 8px}.lvchip .bar{width:50px}.bubble{font-size:9px;padding:0 4px}.ck-m{font-size:8px}}
 .edbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;padding:12px;background:var(--panel);border:3px solid var(--line);border-radius:14px;box-shadow:0 4px 0 var(--line)}
 .sw{width:30px;height:30px;border-radius:8px;border:2px solid var(--line);cursor:pointer;padding:0;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%)}
 .sw.on{outline:3px solid var(--butter);outline-offset:2px}
@@ -227,7 +229,7 @@ body.hasdict .mic{display:inline-flex!important}body.hasai .ai{display:inline-fl
 .topic{font-size:19px;font-weight:800;line-height:1.35;min-height:3.9em;margin:8px 0}
 .banner{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--pink);color:#fff;border:3px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:14px;font-weight:800;box-shadow:0 4px 0 var(--line)}
 .banner>span{flex:1 1 220px}
-@media(max-width:640px){.banner>span{flex-basis:100%}.ck-m{font-size:9px;padding:0 4px}}
+@media(max-width:640px){.banner>span{flex:1 1 100%!important}.it[data-k=clock] .ck-m{display:none}.ck-m{font-size:9px;padding:0 4px}}
 .mapbox,.nav,.scene,.ph{-webkit-user-select:none;user-select:none}
 .banner.b2{background:var(--butter);color:#3a1f3d}
 .banner .btn{background:#fff;color:#3a1f3d}
@@ -580,7 +582,7 @@ map:sprite(SR.globe[0]),more:sprite(["........","........","kk.kk.kk","kk.kk.kk"
 mic:sprite(["..kkk..",".kwwwk.",".kwwwk.",".kwwwk.","k.kkk.k","k.....k",".kkkkk.","...k...","..kkk.."]),
 pea:sprite(["......kk..","....kkgk..","..kkgggk..",".kgGgGgGk.","kgGkgGkgGk","kgggpggpgk",".kgggkkggk","..kkkkkkk."]),
 recipe:sprite(SR.fridge[0]),secret:sprite(SR.chest[0]),bucket:sprite(SR.jar[0]),talk:sprite(SR.heart[0]),music:sprite(SR.record[0]),furniture:sprite(SR.sofa[0]),diary:sprite(SR.diarybook[0]),settings:sprite(["..kkkk..",".kssssk.","kssksssk","kskkkssk","kssksssk",".kssssk.","..kkkk.."]),countdown:sprite(SR.calendar[0]),library:sprite(SR.shelf[0]),
-garden:sprite(SR.tree[0]),living:sprite(SR.sofa[1]),kitchen:sprite(SR.fridge[0]),bedroom:sprite(SR.bed[2])};
+garden:sprite(SR.tree[0]),bulb:sprite([".kkk.","kyyyk","kyYyk","kyyyk",".kyk.",".kkk.",".ksk."]),brush:sprite(["....kk","...kyk","..kyk.",".kbk..","kbbk..","kkk..."]),living:sprite(SR.sofa[1]),kitchen:sprite(SR.fridge[0]),bedroom:sprite(SR.bed[2])};
 const heartSVG=sprite(SR.heart[0],{P:'#ffd0dc',p:'#ff3d6e'});
 const ENV=(open,c)=>sprite(open?["kkkkkkkkkkkk","kwkwwwwwwkwk","kwwkwwwwkwwk","kwwwkppkwwwk","kwwwwkkwwwwk","kwwwwwwwwwwk","kkkkkkkkkkkk"]:["kkkkkkkkkkkk","kkwwwwwwwwkk","kwkkwwwwkkwk","kwwwkppkwwwk","kwwwwppwwwwk","kwwwwwwwwwwk","kkkkkkkkkkkk"],c?{w:c}:{});
 async function makePixelEmoji(e){const N=24,big=document.createElement('canvas');big.width=big.height=96;const bx=big.getContext('2d');bx.textAlign='center';bx.textBaseline='middle';bx.font='78px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';bx.fillText(e,48,54);return pixelize(big,true)}
@@ -682,35 +684,35 @@ const initAVS=()=>{AVS=[0,1].map(i=>({room:S.room,pos:i?70:30,sit:null}))};
 function enter(first){initAVS();$('#lock').classList.add('hide');$('#lock').innerHTML='';$('#app').classList.remove('hide');$('#nav').classList.remove('hide');document.title=title();tick();
  $('#app').innerHTML=`<header class="top"><div class="brand px"><i>${IC.pea}</i><span>${esc(title())}</span></div><div class="couple" id="couple"></div><div class="stats" id="stats"></div><div id="player"></div><button class="iconbtn" data-act="lock">Lock</button></header>
  <div class="scene" id="scene"><div class="stage" id="stage"><div class="bg" id="bg"></div><div class="items" id="items"></div><div class="actors" id="actors"></div></div><div class="shade"></div>
- <div class="ov tl" id="tabs"></div><div class="ov bl"><div class="lvchip"><b id="lv"></b><div class="bar"><i id="xpbar"></i></div><span id="xptxt"></span></div></div><div class="ov br"><button class="pill" data-act="lights" id="litbtn">Lights</button><button class="pill" data-act="decorate" id="arr">Decorate</button></div></div>
+ <div class="ov tl" id="tabs"></div><div class="ov bl"><div class="lvchip" id="lvchip"><i class="lvi">${heartSVG}</i><div class="bar"><i id="xpbar"></i></div></div></div><div class="ov br"><button class="pill ico" data-act="lights" id="litbtn" aria-label="Lights"><i>${IC.bulb}</i></button><button class="pill ico" data-act="decorate" id="arr" aria-label="Decorate"><i>${IC.brush}</i></button></div></div>
  <div id="edbar"></div><div id="banner"></div><section class="today" id="today"></section>`;
  renderNav('home');buildActors();renderAll();renderPlayer();
  if(first){toast(`Welcome home, ${S.names[0]} & ${S.names[1]}! Drag anything to move it.`,5000);setTimeout(()=>say(ACT[0],`Hi ${S.names[0]}! Hi ${S.names[1]}!`),900)}else{const n=pendingNote();if(n)setTimeout(()=>say(ACT[0],n),800)}
  if(S.drive.on&&Date.now()-S.drive.last>7*864e5)setTimeout(()=>driveBackup(false),4000);setTimeout(()=>rotateMaster().catch(()=>{}),6000);if(RECOVERED!==null){const r=RECOVERED;RECOVERED=null;setTimeout(()=>{nav('settings');toast(r==='m'?'You’re in with both codes — set a new master key (and passkeys if needed).':`Welcome back, ${S.names[r]} — set a new passkey below.`,7000);setTimeout(()=>$('#k-a')?.scrollIntoView({block:'center'}),300)},1400)}}
 function renderAll(){renderHUD();renderTabs();renderRoom();renderToday()}
 function renderNav(on){const b=(k,l,ic)=>`<button class="${on===k?'on':''}" data-act="nav" data-v="${k}"><i>${IC[ic]}</i>${l}${k==='messages'&&S&&unread().length?'<span class="dot"></span>':''}</button>`;$('#nav').innerHTML=b('home','Home','home')+b('albums','Albums','album')+b('map','Map','map')+`<button class="plus" data-act="nav" data-v="capture" aria-label="Add something">+</button>`+b('messages','Messages','msg')+b('more','More','more')}
-function renderHUD(){if(!S||!$('#lv'))return;const L=level(),into=S.xp-(L-1)*120;$('#lv').textContent='Lv '+L;$('#xpbar').style.width=(into/120*100)+'%';$('#xptxt').textContent=`${into}/120`;
+function renderHUD(){if(!S||!$('#xpbar'))return;const L=level(),into=S.xp-(L-1)*120;$('#xpbar').style.width=(into/120*100)+'%';$('#lvchip').title=`Level ${L} · ${into}/120 love points`;
  const m=S.moods[dk()]||[];$('#couple').innerHTML=S.names.map((n,i)=>`<button class="who ${iam()===i?'me':''}" data-act="moodPick" data-i="${i}" aria-label="Set ${esc(n)}'s mood"><i>${avSVG(S.look[i])}</i><span><b>${esc(n)}</b><small>${esc(m[i]||'How are you?')}${AVS&&AVS[i].room!==S.room?' · in the '+esc(roomName(AVS[i].room)):AVS?.[i]?.sit?(AVS[i].sit.sleep?' · asleep':' · sitting'):''}</small></span></button>`).join('<span class="lk">♥</span>');
  const d=distKm(),t=together(),nb=nextBig();
  $('#stats').innerHTML=`<button class="stat" data-act="nav" data-v="countdown">${t.months?togetherTxt()+' · ':''}${t.days.toLocaleString()} day${t.days===1?'':'s'} together</button>${d!=null?`<button class="stat" data-act="nav" data-v="map">${d<30?'Together right now':Math.round(d).toLocaleString()+' km apart'}</button>`:`<button class="stat" data-act="nav" data-v="map">Set where you each are</button>`}${nb?`<button class="stat hot" data-act="nav" data-v="countdown" id="meetchip">${esc(nb.title)} · ${nb.meet?shortCd(nb.ms):nb.in===0?'today':nb.in+'d'}</button>`:''}`;
  }
-function renderTabs(){$('#tabs').innerHTML=ROOMS.map(r=>`<button class="pill ${S.room===r.id?'on':''}" data-act="room" data-v="${r.id}"><i>${IC[r.ic]}</i>${esc(r.n)}</button>`).join('')}
+function renderTabs(){$('#tabs').innerHTML=ROOMS.map(r=>`<button class="pill ico ${S.room===r.id?'on':''}" data-act="room" data-v="${r.id}" aria-label="${esc(r.n)}" title="${esc(r.n)}"><i>${IC[r.ic]}</i></button>`).join('')}
 function nzHour(){try{const p=new Intl.DateTimeFormat('en-NZ',{hour:'numeric',minute:'numeric',hour12:false,timeZone:'Pacific/Auckland'}).formatToParts(new Date());const h=+p.find(x=>x.type==='hour').value%24,m=+p.find(x=>x.type==='minute').value;return h+m/60}catch(e){const d=new Date();return d.getHours()+d.getMinutes()/60}}
 function timeOfDay(){const h=nzHour(),mo=new Date().getMonth();const[dusk,night,dawn]=[10,11,0,1].includes(mo)?[19.5,21,6]:[4,5,6,7].includes(mo)?[17,18,7.3]:[18.3,20,6.5];return h>=night||h<dawn?'night':h>=dusk||h<dawn+1?'dusk':''}
 function renderRoom(dir){const r=S.room,tod=timeOfDay();const lit=!!S.lights?.[r];$('#scene').className='scene '+tod+(decor?' decor':'')+(lit?' lit':'');
  $('#bg').className='bg r-'+r+' '+tod;$('#bg').innerHTML=`<div class="wall">${r==='garden'?`<div class="sun"></div><div class="cloud" style="top:12%;width:14%;animation-delay:-8s"></div><div class="cloud" style="top:26%;width:9%;animation-delay:-30s"></div>`:''}</div><div class="floor"></div>`;
  const lamp=(S.rooms[r]||[]).find(i=>i.k==='lamp');$('#scene').style.setProperty('--lx',lamp?(lamp.x+lamp.w/2)+'%':'50%');
- $('#items').innerHTML=(S.rooms[r]||[]).map(itemHTML).join('');hydrate($('#items'));updateFrames();updateClocks();renderEdbar();const lb=$('#litbtn');if(lb){const on=!!S.lights?.[r];lb.textContent=on?'Lights off':'Lights on';lb.classList.toggle('on',on);lb.style.display=tod||on?'':'none'}$$('#items .it[data-k=lamp]').forEach(e=>e.classList.toggle('lampon',!!S.lights?.[r]));$('#arr').textContent=decor?'Done':'Decorate';$('#arr').classList.toggle('on',decor);
+ $('#items').innerHTML=(S.rooms[r]||[]).map(itemHTML).join('');hydrate($('#items'));updateFrames();updateClocks();renderEdbar();const lb=$('#litbtn');if(lb){const on=!!S.lights?.[r];lb.title=on?'Lights off':'Lights on';lb.setAttribute('aria-label',lb.title);lb.classList.toggle('on',on);lb.style.display=tod||on?'':'none'}$$('#items .it[data-k=lamp]').forEach(e=>e.classList.toggle('lampon',!!S.lights?.[r]));$('#arr').title=decor?'Done decorating':'Decorate';$('#arr').classList.toggle('on',decor);
  if(dir){const st=$('#stage');st.classList.remove('in-r','in-l','in-u','in-d');void st.offsetWidth;st.classList.add('in-'+dir)}}
 function itemHTML(it){const f=FUR[it.k];if(!f)return'';const col=it.col&&COLS[it.col];let inner;
- if(it.k==='frame')inner=`<div class="frame ${['','round','pola'][it.m||0]}" style="${col?`--fc:${col[0]}`:''}"><img alt="" class="fimg"><span class="fe">Your photos show here</span><span class="fnav"><button data-act="fstep" data-id="${it.id}" data-v="-1" aria-label="Previous photo">‹</button><button data-act="fstep" data-id="${it.id}" data-v="1" aria-label="Next photo">›</button></span></div>`;
+ if(it.k==='frame')inner=`<div class="frame ${['','round','pola'][it.m||0]}" style="${col?`--fc:${col[0]}`:''}"><img alt="" class="fimg"><span class="fe" aria-label="Empty frame">${IC.album}</span><span class="fnav"><button data-act="fstep" data-id="${it.id}" data-v="-1" aria-label="Previous photo">‹</button><button data-act="fstep" data-id="${it.id}" data-v="1" aria-label="Next photo">›</button></span></div>`;
  else if(it.k==='clock')inner=`<div class="clockw"><div class="clock ${['','square','cuckoo'][it.m||0]}" style="${col?`--cd:${col[0]};--cl:${col[1]}`:''}"><span class="hh"></span><span class="mh"></span><span class="pin"></span></div><i class="ck-m"></i></div>`;
  else if(it.k==='board')inner=`<div class="board" style="${col?`background:${col[0]}`:''}"><small>Next up</small><b class="bd-t"></b><i class="bd-d"></i></div>`;
  else if(it.k==='poster')inner=`<div class="poster" style="${col?`--pl:${col[1]};--pd:${col[0]}`:''}">${esc(it.text||'Love you')}</div>`;
  else if(it.k==='worldmap')inner=`<div class="wmap" style="${col?`--fc:${col[0]}`:''}">${miniWorld()}</div>`;
  else inner=furSVG(it.k,it.m||0,it.col);
  const z=f.flat?1:f.wall?3:100-Math.round(it.y);
- return `<div class="it ${sel===it.id?'sel':''}" data-id="${it.id}" data-k="${it.k}" style="left:${it.x}%;bottom:${it.y}%;width:${it.w}%;z-index:${z}">${f.tip&&!decor?`<span class="tag">${esc(f.tip)}</span>`:''}<div style="${it.f?'transform:scaleX(-1)':''}">${inner}</div></div>`}
+ return `<div class="it ${sel===it.id?'sel':''}" data-id="${it.id}" data-k="${it.k}" title="${esc(f.tip||f.n)}" style="left:${it.x}%;bottom:${it.y}%;width:${it.w}%;z-index:${z}"><div style="${it.f?'transform:scaleX(-1)':''}">${inner}</div></div>`}
 function renderEdbar(){const b=$('#edbar');const it=(S.rooms[S.room]||[]).find(i=>i.id===sel);if(!decor&&!it){b.innerHTML='';return}const drawer=decor?drawerHTML():'';const f=it&&FUR[it.k];const tint=f&&(f.t||f.html);
  b.innerHTML=`<div class="edbar"><b style="flex:1;min-width:150px">${it?esc(f.n):'Decorating — tap something to change it, drag to move it.'}</b>${it?`<button class="btn sm" data-act="ed" data-v="small">Smaller</button><button class="btn sm" data-act="ed" data-v="big">Bigger</button><button class="btn sm" data-act="ed" data-v="flip">Flip</button><button class="btn sm" data-act="ed" data-v="front">To front</button>${it.k==='frame'?`<button class="btn sm" data-act="ed" data-v="photo">Photos</button>`:''}<button class="btn sm" data-act="ed" data-v="del">Remove</button>`:''}<button class="btn sm pri" data-act="${decor?'decorate':'desel'}">Done</button>
  ${it&&f.mn?`<div style="width:100%"><span class="muted">Model</span><div class="models">${f.mn.map((n,i)=>`<button class="${(it.m||0)===i?'on':''}" data-act="model" data-v="${i}" title="${esc(n)}" aria-label="${esc(n)}">${f.html?`<span style="font-size:11px;font-weight:800">${esc(n)}</span>`:furSVG(it.k,i,it.col)}</button>`).join('')}</div></div>`:''}
@@ -997,7 +999,7 @@ organise:{t:'Sort your photos',r:()=>{if(!ORG)return'<p>Nothing to sort.</p>';if
   ${noLoc?`<div style="margin-top:10px"><span class="muted">Where were the ones without a location?</span>${placeBox('org'+i,s.place?.n||'')}</div>`:''}</div>`}).join('')}
  <div class="row" style="margin-top:16px"><button class="btn pri" data-act="orgSave">Put them away</button><button class="btn" data-act="orgCancel">Cancel</button></div>`},m:()=>{ORG?.sets.forEach((s,i)=>{PCB['org'+i]=p=>{s.place=p;toast(`Set ${i+1}: ${p.n}`)}})}},
 album:{t:p=>S.albums.find(a=>a.id===p.id)?.name||'Album',r:p=>{const a=S.albums.find(x=>x.id===p.id);if(!a)return'<p>This album is gone.</p>';sortGroups(a);const M=albumMeta(a),pk=PICK.size;
- return `<div class="row"><button class="btn pri" data-act="go" data-v="book" data-id="${a.id}" ${M.ids.length?'':'disabled'}>Open photo book</button><label class="btn mint" for="al-files" tabindex="0">+ Add photos</label><input type="file" id="al-files" data-id="${a.id}" accept="image/*" multiple class="hide"><button class="btn ${pk?'but':''}" data-act="pickMode">${pk?`${pk} selected — clear`:'Select photos'}</button><span class="muted" id="al-busy">${M.ids.length?`${M.ids.length} photos · ${dateRange(M.from,M.to)}`:''}</span></div>
+ return `<div class="row"><button class="btn pri" data-act="go" data-v="book" data-id="${a.id}" ${M.ids.length?'':'disabled'}>Open photo book</button><label class="btn mint" for="al-files" tabindex="0">+ Add photos (pick many)</label><input type="file" id="al-files" data-id="${a.id}" accept="image/*" multiple class="hide"><button class="btn ${pk?'but':''}" data-act="pickMode">${pk?`${pk} selected — clear`:'Select photos'}</button><span class="muted" id="al-busy">${M.ids.length?`${M.ids.length} photos · ${dateRange(M.from,M.to)}`:''}</span></div>
  ${pk?`<div class="selbar"><b>${pk} photo${pk>1?'s':''}</b><span>Move to</span><select id="mv-dest" class="inp" aria-label="Move to"><optgroup label="This album">${a.groups.map((g,i)=>`<option value="g:${g.id}">${esc(groupLabel(a,g,i).n+(g.title?' · '+g.title:''))}</option>`).join('')}<option value="g:new">A new ${a.kind==='trip'?'day':'event'}</option></optgroup><optgroup label="Another album">${S.albums.filter(x=>x!==a).map(x=>`<option value="a:${x.id}">${esc(x.name)}</option>`).join('')}<option value="a:new">A new album…</option></optgroup></select><button class="btn sm but" data-act="moveGo" data-id="${a.id}">Move</button><button class="btn sm" data-act="pickPlace" data-id="${a.id}">Set place</button><button class="btn sm" data-act="pickDel" data-id="${a.id}">Remove</button></div>`:''}
  <div class="dropbar"><span class="muted">Drag a photo onto another photo to put it in that spot, onto an event to move it there, or onto an album${PICK.size?' (all selected ones move together)':''}:</span>${S.albums.filter(x=>x!==a).map(x=>`<span class="dropchip" data-drop="a:${x.id}">${esc(x.name)}</span>`).join('')}<span class="dropchip" data-drop="a:new">+ New album</span></div>
  <div class="two" style="margin-top:6px"><div><label class="f" for="al-name">Album name</label>${inp('al-name',a.name,'Name this album','data-al="name"')}</div><div><label class="f">Numbering</label><div class="seg"><button class="${a.kind==='trip'?'on':''}" data-act="alKind" data-v="trip">Trip: Day 1, Day 2</button><button class="${a.kind!=='trip'?'on':''}" data-act="alKind" data-v="events">Events</button></div></div></div>
