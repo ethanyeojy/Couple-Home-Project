@@ -398,6 +398,7 @@ const LS={get(k){try{return localStorage.getItem('nest-'+k)}catch(e){return null
 
 /* ================= platform capabilities ================= */
 let DL=null,SAMPLE=null,DICT=null,MCP=null;
+async function saveFile(filename,data){if(DL)return DL.save({filename,data});const blob=data instanceof Blob?data:new Blob([data],{type:filename.endsWith('.json')?'application/json':'application/octet-stream'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return{status:'saved'}}
 const use=n=>{try{return window.claude?.use?.(n)||Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
 use('downloads').then(d=>{DL=d}).catch(()=>{});
 use('sample').then(s=>{if(s){SAMPLE=s;document.body.classList.add('hasai')}}).catch(()=>{});
@@ -917,7 +918,7 @@ function renderPlayer(){const p=$('#player');if(!p)return;const s=S&&S.songs.fin
 
 /* ================= backups ================= */
 async function rawExport(){const out={app:'our-nest',v:3,saved:Date.now(),items:{}};for(const k of await DB.keys())out.items[k]=await DB.get(k);return out}
-async function saveBackupFile(){if(!DL)return toast('Saving files isn’t available in this view — open the page in a browser tab');if(S)await flush();try{const o=await rawExport();if(!o.items.vault)return toast('Nothing to back up yet');await DL.save({filename:`home-backup-${dk()}.json`,data:JSON.stringify(o)});LS.set('lastbk',Date.now());toast('Backup saved — keep it somewhere safe');if(S)renderToday();else renderLock(true)}catch(e){if(e?.code!=='declined')toast("Couldn't save the backup here")}}
+async function saveBackupFile(){if(S)await flush();try{const o=await rawExport();if(!o.items.vault)return toast('Nothing to back up yet');await saveFile(`home-backup-${dk()}.json`,JSON.stringify(o));LS.set('lastbk',Date.now());toast('Backup saved — keep it somewhere safe');if(S)renderToday();else renderLock(true)}catch(e){if(e?.code!=='declined')toast("Couldn't save the backup here")}}
 async function importFile(file){try{const o=JSON.parse(await file.text());if(o.app!=='our-nest'||!o.items?.vault)throw 0;if(!await ask('Restore this backup? It replaces the house on this device. Unlock it with the keys it was saved with.','Restore'))return;await replaceAll(o.items);toast('Backup restored — unlock with its key')}catch(e){toast('That file isn’t a backup of this home')}}
 async function replaceAll(items){for(const k of await DB.keys())await DB.del(k);for(const[k,v]of Object.entries(items))await DB.set(k,v);stopMusic();S=null;KEY=null;CACHE.clear();closeSheet();renderLock(true)}
 /* Google Drive */
@@ -1273,8 +1274,8 @@ bkSwap:el=>{const a=S.albums.find(x=>x.id===BOOK.id),j=el.dataset.v;$('#bk-swap'
 bkAdd:el=>{A.bkSwap({dataset:{v:'add'}})},
 bkSwapTo:el=>{const o=pageOv();if(el.dataset.v==='add')o.ids.push(el.dataset.id);else o.ids[+el.dataset.v]=el.dataset.id;bookRedraw()},
 bkReset:()=>{const a=S.albums.find(x=>x.id===BOOK.id);delete a.pages[BOOK.plan[BOOK.i].key];bookRedraw()},
-bkPdf:async el=>{if(!BOOK?.urls.length)return;if(!DL)return toast('Saving files isn’t available in this view — open the page in a browser tab');el.disabled=true;el.textContent='Making PDF…';try{await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');const{jsPDF}=window.jspdf;const doc=new jsPDF({orientation:'landscape',unit:'px',format:[BW,BH],hotfixes:['px_scaling'],compress:true});BOOK.urls.forEach((u,i)=>{if(i)doc.addPage([BW,BH],'landscape');doc.addImage(u,'JPEG',0,0,BW,BH)});const a=S.albums.find(x=>x.id===BOOK.id);await DL.save({filename:`${(a?.name||'photo-book').replace(/[^\w\- ]+/g,'').trim()||'photo-book'}.pdf`,data:doc.output('blob')});toast('PDF saved')}catch(e){if(e?.code!=='declined')toast("Couldn't make the PDF here")}el.disabled=false;el.textContent='Save as PDF'},
-bkPng:async()=>{if(!BOOK?.urls.length||!DL)return toast('Right-click or long-press the page to save it');try{await DL.save({filename:`page-${BOOK.i+1}.jpg`,data:dataToBlob(BOOK.urls[BOOK.i])})}catch(e){if(e?.code!=='declined')toast("Couldn't save here")}},
+bkPdf:async el=>{if(!BOOK?.urls.length)return;el.disabled=true;el.textContent='Making PDF…';try{await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');const{jsPDF}=window.jspdf;const doc=new jsPDF({orientation:'landscape',unit:'px',format:[BW,BH],hotfixes:['px_scaling'],compress:true});BOOK.urls.forEach((u,i)=>{if(i)doc.addPage([BW,BH],'landscape');doc.addImage(u,'JPEG',0,0,BW,BH)});const a=S.albums.find(x=>x.id===BOOK.id);await saveFile(`${(a?.name||'photo-book').replace(/[^\w\- ]+/g,'').trim()||'photo-book'}.pdf`,doc.output('blob'));toast('PDF saved')}catch(e){if(e?.code!=='declined')toast("Couldn't make the PDF here")}el.disabled=false;el.textContent='Save as PDF'},
+bkPng:async()=>{if(!BOOK?.urls.length)return;try{await saveFile(`page-${BOOK.i+1}.jpg`,dataToBlob(BOOK.urls[BOOK.i]))}catch(e){if(e?.code!=='declined')toast("Couldn't save here")}},
 /* messages */
 inbox:el=>{INBOX=+el.dataset.v;rerender()},
 mdKind:el=>{MD.kind=el.dataset.v;MD.text=$('#md-text')?.value??MD.text;if(MD.kind==='photo')MD.vanish=false;rerender()},
